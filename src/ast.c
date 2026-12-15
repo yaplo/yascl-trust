@@ -8,6 +8,7 @@ enum leaf_kind
 	LK_ARRAY,
 	LK_CHAR,
 	LK_SUBEXPR,
+	LK_FLOAT,
 };
 
 

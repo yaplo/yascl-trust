@@ -41,6 +41,7 @@ ast_leaf_t* parse_leaf()
 	else if (first ==   '[') node->kind = LK_ARRAY;
 	else if (isdigit(first)) node->kind = LK_NUMBER;
 	else if (*next ==   '(') node->kind = LK_CALL;
+	else if (first ==   '#') node->kind = LK_FLOAT;
 	else                     node->kind = LK_META;
 
 	#define castvoid(x) ((void*)(uint64_t)x)
@@ -78,6 +79,12 @@ ast_leaf_t* parse_leaf()
 			break;
 		case LK_META:;
 			node->value = token;
+			break;
+		case LK_FLOAT:;
+			// not part of base compiler
+			lex_pop();
+			lex_expect(".");
+			lex_pop();
 			break;
 	}
 	
