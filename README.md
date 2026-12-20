@@ -8,7 +8,7 @@ can be verified by the process of diverse double compiling.
 
 First we need a copy of YASCL to verify.
 ``` bash
-git clone https://github.com/S1monr3dst0ne07/yascl.git
+git clone https://github.com/yaplo/yascl.git
 cd yascl/
 ```
 
