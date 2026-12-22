@@ -231,6 +231,7 @@ ast_fndef_t* parse_fndef()
 {
 	lex_expect("fn");
 	mknode(ast_fndef_t);
+	if (strcmp(lex_peek(), "weak") == 0) lex_pop();
 	node->name = lex_pop();
 
 	lex_expect("(");
